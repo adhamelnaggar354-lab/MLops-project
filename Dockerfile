@@ -19,4 +19,4 @@ COPY data/ ./data/
 EXPOSE 8000
 
 # Command to run the FastAPI application using uvicorn inside the container
-CMD ["python", "-m", "uvicorn", "src.app:app", "--host", "0.0.0.0", "--port", "0.0.0.0"]
+CMD ["python", "-m", "uvicorn", "src.app:app", "--host", "0.0.0.0", "--port", "8000"]
