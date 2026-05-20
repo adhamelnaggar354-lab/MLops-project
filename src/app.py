@@ -9,6 +9,12 @@ from pydantic import BaseModel
 # Initialize FastAPI app
 app = FastAPI(title="Telecom Customer Churn Prediction Service with Monitoring")
 
+# --- التعديل الجديد هنا ---
+@app.get("/")
+def read_root():
+    return {"message": "Welcome to the Telecom Churn Prediction API! Go to /docs for documentation."}
+# ---------------------------
+
 MODEL_PATH = "models/churn_model.pkl"
 model = None
 
@@ -78,10 +84,9 @@ def health_check():
         raise HTTPException(status_code=503, detail="Model artifact is missing or not loaded.")
     return {"status": "healthy", "model_loaded": True}
 
-# 2. Operational Monitoring Endpoint (Fulfills Phase 4 constraints)
+# 2. Operational Monitoring Endpoint
 @app.get("/metrics")
 def get_metrics():
-    # Calculate average latency to avoid division by zero
     total_reqs = metrics_store["total_requests"]
     avg_latency = (metrics_store["total_latency_seconds"] / total_reqs) if total_reqs > 0 else 0.0
     
